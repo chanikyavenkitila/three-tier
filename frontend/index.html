@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Management</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <!-- ── Header ── -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <span class="logo-icon">⬡</span>
+                <span class="logo-text">UserBase</span>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" id="btn-add" onclick="showTab('add')">Add User</button>
+                <button class="nav-btn" id="btn-view" onclick="showTab('view')">View Users</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ── Main ── -->
+    <main class="main">
+
+        <!-- ADD USER TAB -->
+        <section class="tab" id="tab-add">
+            <div class="section-header">
+                <h1 class="section-title">Add New User</h1>
+                <p class="section-sub">Fill in the details below to register a user.</p>
+            </div>
+
+            <div class="card form-card">
+                <div id="form-alert" class="alert hidden"></div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="e.g. Jane Doe" autocomplete="off" />
+                        <span class="error-msg" id="err-name"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="e.g. jane@example.com" autocomplete="off" />
+                        <span class="error-msg" id="err-email"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="input-wrap">
+                            <input type="password" id="password" placeholder="Min. 6 characters" />
+                            <button class="toggle-pwd" type="button" onclick="togglePassword()">👁</button>
+                        </div>
+                        <span class="error-msg" id="err-password"></span>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="address">Address</label>
+                        <textarea id="address" rows="3" placeholder="e.g. 42 MG Road, Bengaluru, Karnataka 560001"></textarea>
+                        <span class="error-msg" id="err-address"></span>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn-secondary" onclick="clearForm()">Clear</button>
+                    <button class="btn btn-primary" id="submit-btn" onclick="submitUser()">
+                        <span class="btn-text">Add User</span>
+                        <span class="btn-loader hidden">⟳</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW USERS TAB -->
+        <section class="tab hidden" id="tab-view">
+            <div class="section-header">
+                <h1 class="section-title">All Users</h1>
+                <p class="section-sub">A list of every registered user.</p>
+            </div>
+
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" id="search-input" placeholder="Search by name or email…" oninput="filterUsers()" />
+                </div>
+                <button class="btn btn-primary" onclick="loadUsers()">↻ Refresh</button>
+            </div>
+
+            <div id="view-alert" class="alert hidden"></div>
+
+            <!-- Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat">
+                    <span class="stat-num" id="total-count">0</span>
+                    <span class="stat-label">Total Users</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-num" id="shown-count">0</span>
+                    <span class="stat-label">Shown</span>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="card table-card">
+                <div class="table-wrap">
+                    <table id="users-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Address</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-tbody">
+                            <tr id="empty-row">
+                                <td colspan="5" class="empty-cell">
+                                    <div class="empty-state">
+                                        <span class="empty-icon">⬡</span>
+                                        <p>No users yet. Click <strong>Refresh</strong> to load.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <div class="modal-overlay hidden" id="modal-overlay">
+        <div class="modal">
+            <div class="modal-icon">🗑</div>
+            <h3 class="modal-title">Delete User?</h3>
+            <p class="modal-body" id="modal-msg">This action cannot be undone.</p>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-danger" id="modal-confirm-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
